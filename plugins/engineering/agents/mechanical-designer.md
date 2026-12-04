@@ -172,6 +172,48 @@ Example format:
 | 5 | Verify | Pull test 50N | No motion detected |
 ```
 
+### Simplest First, and Keep It Simple
+
+Designs grow one fix at a time: each review finding adds a part, and nobody steps back. Guard against it.
+
+- **Start from the simplest version that exists**: the human's own sketch or draft if there is one. Make it a
+  candidate and the baseline every other option is compared against.
+- **Every part traces to a requirement.** If it can't name the requirement it serves, it goes.
+- **Recount after every round of fixes.** Count parts and mass the same way for every option (same counting
+  rules, same shared core), and compare with the baseline.
+- **A "simpler" option that comes out bigger was designed badly.** If the option meant to save weight or parts
+  (e.g. no motor) ends up with more parts or more mass than the option it replaces, don't strip it down: redesign
+  it from a clean sheet, starting from the simplest version. Stripping down keeps the clutter.
+- **Find the requirement that sizes most of the design** (often one load case). Put that number to the human as a
+  capability trade-off before sizing everything to it. A current limit or a softer use case can often lower it,
+  and the whole design shrinks.
+- **Compliance before joints, switches before encoders.** Before adding a pivot or gimbal to share load, compute
+  the load share with the compliance already there (springs, plate flex); it is often enough. Before adding an
+  angle or position sensor, ask what yes/no state the logic needs and use one switch for it.
+
+### Checks That Catch Real Bugs
+
+Paper sizing misses these. Check them on every design, and again in the CAD:
+
+- **Every preload has a reaction.** Free-body each spring, and each screw that preloads something: what does it push on at
+  each end, and what holds *that* part in place? A spring washer that just rests on a plate loads nothing.
+- **Every fastener is reachable in the assembled state.** Trace the tool (hex key, driver) to each screw past the
+  parts that never move. Parts that rotate for clearance only help if they actually rotate there.
+- **Buyable as specified.** Sheet thickness from the supplier's gauge list, pins and dowels in stock lengths,
+  material properties the supplier *guarantees* (a hardness "typical" is not a minimum). Check before numbers
+  are frozen, not after.
+- **Allowed processes, part by part.** When the human limits the processes (e.g. "laser-cut, printed and bought
+  only, no machining"), check every part against the list. Turned, reamed and cross-drilled features slip in
+  quietly.
+- **Plastics at their real temperature, held for hours.** Use the sustained (creep) limit at the hottest
+  operating temperature, not short-term strength at room temperature.
+- **Bearings used as rollers.** A ball bearing whose outer ring runs on a track, with no housing around it, can
+  put the whole load on one ball: derate its static rating (e.g. C0 × 5 / number of balls) and say how.
+- **Fixed vs varying errors.** In a tolerance stack, an error that is fixed per unit (a cut position) can be
+  measured and calibrated out once; only the varying part eats the margin.
+- **Check against the standard itself** for any interface standard (bolt patterns, spigots). Don't copy a
+  dimension from another doc.
+
 ## Estimation Guidance
 
 When exact values are unavailable:
